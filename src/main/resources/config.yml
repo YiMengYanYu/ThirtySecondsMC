@@ -1,0 +1,135 @@
+# ThirtySecondsMC ——《30秒·末日余生》配置文件
+# 所有游戏数值均可在本文件调整；修改后执行 /30s reload 即可热重载。
+# 文本位于 lang/（界面）与 stories/（全部剧情），玩法数据位于 game/。
+
+lang: zh_cn
+
+scavenge:
+  # 原版 60 秒，本项目默认为 30 秒
+  time_seconds: 30
+  # 6×9 箱子网格（游戏固定为 54 格）
+  grid: 54
+  # 物质点数量，限制 6..20
+  supply_spots: 10
+  # true：拿走后立刻在别处补充一个新物资点（房子里的东西拿不完，模拟原版满屋物资）；
+  # false：只生成 supply_spots 件，全部拿完后立刻结算并进入避难所，不等倒计时。
+  refill_points: true
+  # 物质点换格间隔（20 tick = 1 秒），默认 4 秒，限制 1..10 秒
+  refresh_ticks: 80
+  # 背包格数，限制 4..9
+  bag_size: 4
+
+full_gear:
+  enabled: true
+  # true 时必须拥有 thirtyseconds.fullgear 才能 /30s start full
+  require_permission: false
+  items:
+    # 满配模式直接给足全家约 20 天的口粮与全套工具
+    soup: 80
+    water: 80
+    firstaid: 3
+    bandage: 4
+    radio: 1
+    map: 1
+    torch: 1
+    gasmask: 1
+    gun: 1
+    ammo: 6
+    axe: 1
+    spray: 2
+    harmonica: 1
+    handbook: 1
+    cards: 1
+    checkers: 1
+    padlock: 1
+    suitcase: 1
+    coffee: 2
+    cat_food: 1
+    teddy_bear: 1
+    photo_album: 1
+    old_tv: 1
+
+shelter:
+  start_day: 1
+  # events_per_day 在 events_per_day_random=false 时生效；为 true 时每天随机 min..max 个事件
+  events_per_day: 2
+  events_per_day_random: true
+  events_per_day_min: 1
+  events_per_day_max: 3
+  food_item: soup
+  water_item: water
+  food_restore: 45
+  water_restore: 50
+  hunger_decay: 18
+  thirst_decay: 24
+  starvation_damage: 10
+  dehydration_damage: 16
+  sick_damage: 4
+  hurt_damage: 3
+  sanity_decay: 2
+  crazy_threshold: 20
+  crazy_recover_threshold: 35
+  hunger_sick_threshold: 25
+  thirst_sick_threshold: 25
+  hunger_sick_chance: 18
+  thirst_sick_chance: 24
+  natural_regen: 2
+  sanity_from_ration: 0
+expedition:
+  max_supplies: 3
+  base_success_chance: 0.55
+  min_chance: 0.15
+  max_chance: 0.95
+  role_bonus:
+    dad: 0.08
+    mom: 0.05
+    daughter: -0.04
+    son: -0.08
+  reward_min: 1
+  reward_max: 2
+  # 成功带回的物资权重（物品 ID 必须存在于 items.yml）
+  rewards:
+    soup: 12
+    water: 12
+    firstaid: 3
+    bandage: 5
+    radio: 1.5
+    torch: 3
+    gasmask: 2
+    map: 2
+    axe: 2
+    gun: 1.5
+    ammo: 4
+    spray: 3
+    cards: 3
+    checkers: 3
+    handbook: 2
+    harmonica: 1
+    coffee: 2
+    cat_food: 2
+    teddy_bear: 1
+    photo_album: 1
+    old_tv: 1
+  failure_weights:
+    hurt: 50
+    sick: 20
+    missing: 20
+    dead: 10
+  failure_health_loss: 20
+  tired_hunger: 10
+  tired_thirst: 10
+
+book:
+  # 排版：每行显示宽度（ASCII=1，中文/全角=2）
+  line_width: 36
+  # 每页约 13 行
+  lines_per_page: 13
+  # 单页硬上限字符数（含换行）
+  max_chars_per_page: 250
+  # 每卷最多页数，写满自动拆分下一卷
+  max_pages_per_volume: 80
+  # 单个事件超过该页数时，加载数据会报错
+  max_event_pages: 50
+
+# 自动保存间隔（秒）；每天开始、每个事件前、每次结算后还会立即保存
+autosave_seconds: 60

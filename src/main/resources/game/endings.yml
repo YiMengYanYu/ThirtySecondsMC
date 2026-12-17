@@ -1,0 +1,86 @@
+# 结局定义：priority 越大越先判定；condition 为条件表达式。
+# 每天晚间结算、事件结果、远征结果与结局触发时都会按优先级重新判定。
+endings:
+  army_rescue:
+    priority: 100
+    rarity: legendary
+    icon: NETHER_STAR
+    condition: 'flag("army_ready") and has("radio") and has("map") and any_alive'
+    title:
+      zh_cn: "军队救援"
+      en: "Rescue Time!"
+    text:
+      zh_cn: "我们做到了！收音机里的坐标、地图上的标记、还有那张沾着番茄汤的扑克牌，终于把穿制服的士兵引到了避难所门口。装甲车碾过瓦砾，士兵们把我们一个个拉上阳光刺眼的地面。再见了，狭窄的地下室；再见了，罐头汤配罐头汤的日子。明天会怎样还不知道，但至少，我们活着等到了军队。"
+      en: "We made it! The coordinates on the radio, the markings on our map and a soup-stained playing card finally brought the soldiers to our hatch. We climb out into blinding daylight, leaving the cramped bunker and its endless canned soup behind. Tomorrow is uncertain, but we are alive, and the army came for us."
+
+  timmy_mutant:
+    priority: 95
+    rarity: rare
+    icon: SLIME_BALL
+    condition: 'status("son","mutant") and alive("son")'
+    title:
+      zh_cn: "新物种"
+      en: "New Species"
+    text:
+      zh_cn: "蒂米从箱子里抬起头时，指尖已经泛着幽绿色的光。他没有哭，也没有喊疼，只是安静地看着我们，像在等一个不会到来的解释。医生说这叫变异，邻居会叫它怪物，而我们只能叫它——我们的孩子。也许明天，他会成为人类的新物种；也许明天，我们得学会爱一个不再完全属于人类的孩子。"
+      en: "When Timmy lifts his head from the crate, a faint green glow clings to his fingertips. He does not cry or complain; he simply waits for an explanation that will never come. The doctors would call it a mutation, the neighbours would call him a monster, but we can only call him our son."
+
+  all_crazy:
+    priority: 90
+    rarity: rare
+    icon: NOTE_BLOCK
+    condition: 'all_crazy and alive_count >= 2'
+    title:
+      zh_cn: "疯人院"
+      en: "Cuckoo's Nest"
+    text:
+      zh_cn: "不知从哪一天起，墙里的低语变成了合唱，罐头的标签变成了密码，连勺子敲在铁皮上的声音都像在指挥一场盛大的演出。我们不再数日子，也不再去听收音机——因为每个人都在对着空气说话，而且他们居然都听得懂。这个避难所终于安静不下来了，欢迎来到麦克杜德尔家的疯人院。"
+      en: "Somewhere along the way the whispers in the walls became a choir, the soup labels became ciphers and the clatter of spoons turned into an orchestra. We no longer count the days or listen to the radio, because everyone is talking to the air and, somehow, everyone understands. Welcome to the McDoodle asylum."
+
+  lone_survivor:
+    priority: 80
+    rarity: uncommon
+    icon: COMPASS
+    condition: 'day >= 12 and alive_count == 1'
+    title:
+      zh_cn: "独自幸存"
+      en: "Last One Standing"
+    text:
+      zh_cn: "避难所里只剩下一个人的呼吸声。餐桌旁还摆着四只碗，汤却只需要热一份。你开始对着空椅子说话，随后又学会在沉默里把日子一天天熬过去。你活下来了，这是事实；但每一次回头，你都在寻找那些再也不会回答你的名字。"
+      en: "Only one set of lungs still breathes in the shelter. Four bowls remain on the table, yet only one portion of soup is warmed. You start talking to empty chairs, then learn to weather the days in silence. You survived; that much is true. But every time you turn around, you look for names that will never answer again."
+
+  family_survives:
+    priority: 70
+    rarity: epic
+    icon: EMERALD
+    condition: 'day >= 20 and all_alive'
+    title:
+      zh_cn: "全家幸存"
+      en: "Home, Sweet Home"
+    text:
+      zh_cn: "二十个日日夜夜，四口人，一个都没少。我们数过最后一只罐头，也数过彼此头上的白发；我们在黑暗里分享过汤，在争吵后分享过沉默，又在第二天早晨分享同一盏昏黄的灯。救援或许还没来，也许不会来了，但只要餐桌旁还坐着四个人，这间地下室就仍然叫做家。"
+      en: "Twenty days and nights, four people, and not one missing. We counted our last can and each other's grey hairs. We shared soup in the dark, silence after arguments, and the same dim lamp every morning after. Rescue may never come, but as long as four chairs are occupied at the table, this basement is still called home."
+
+  all_dead:
+    priority: 60
+    rarity: common
+    icon: SKELETON_SKULL
+    condition: 'alive_count == 0'
+    title:
+      zh_cn: "无一幸免"
+      en: "This Is the End"
+    text:
+      zh_cn: "手记的最后一页字迹潦草，墨水在句尾晕开。曾经有四个人在这里躲避辐射、争吵配给、盼望收音机里传来好消息。如今避难所空无一人，只剩下喝到一半的水瓶、半罐冷掉的汤，以及墙上那句没写完的话：'如果还有人看到这里，请替我们——'"
+      en: "The final page is scrawled hastily, ink bleeding at the edge. Four people once hid here from the fallout, argued over rations and hoped for good news on the radio. Now the shelter is empty but for a half-empty water bottle, a cold can of soup and an unfinished line on the wall: 'If anyone reads this, please—'"
+
+  not_all_made_it:
+    priority: 55
+    rarity: uncommon
+    icon: PAPER
+    condition: 'day >= 20 and alive_count > 0'
+    title:
+      zh_cn: "劫后余生"
+      en: "What's Left of Us"
+    text:
+      zh_cn: "我们撑过了二十天，却没能把所有人都留在身边。餐桌上空着的椅子提醒着我们付出了什么代价。幸存不是胜利，只是继续呼吸的另一种说法。我们收起悲伤，把最后一罐汤分成更小的份——为了还在的人，也为了那些没能等到今天的名字。"
+      en: "We lasted twenty days, but not all of us are still here. The empty chairs at the table remind us what the wasteland took. Surviving is not victory; it is only another word for continuing to breathe. We fold our grief away and divide the last can of soup into smaller portions — for those still here, and for the names that never reached today."

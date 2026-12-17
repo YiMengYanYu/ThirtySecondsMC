@@ -1,0 +1,320 @@
+# 物资定义。除 17 种原版基础物品（按键来自游戏文本 item_*）外，
+# 其余为需求文档 4.5 / 4.8 点名或彩蛋玩法所需的扩展物资。
+items:
+  soup:
+    name:
+      zh_cn: "罐头汤"
+      en: "Soup can"
+    material: MUSHROOM_STEW
+    rarity: common
+    category: food
+    supply_weight: 11
+    expedition_bonus: 0.02
+    use: "晨间配给的主要食物，恢复饱食度。"
+    description:
+      zh_cn: "末日里最珍贵的番茄汤。能填饱肚子，也能在关键时刻浇灭一场火。"
+      en: "The most precious tomato soup after the end of the world."
+  water:
+    name:
+      zh_cn: "瓶装水"
+      en: "Water bottle"
+    material: POTION
+    rarity: common
+    category: drink
+    supply_weight: 11
+    expedition_bonus: 0.02
+    use: "晨间配给的主要饮水，恢复口渴度。"
+    description:
+      zh_cn: "干净的水。在废土上，一瓶水有时比一罐汤更能救命。"
+      en: "Clean water. Sometimes worth more than a can of soup."
+  firstaid:
+    name:
+      zh_cn: "急救包"
+      en: "First aid kit"
+    material: PAPER
+    rarity: rare
+    category: medical
+    supply_weight: 2.5
+    expedition_bonus: 0.10
+    use: "治疗全家人的伤病；远征时携带可显著提高成功率。"
+    description:
+      zh_cn: "碘酒、绷带和几片止痛药。原版物资 item_firstaid。"
+      en: "Iodine, bandages and a few painkillers."
+  bandage:
+    name:
+      zh_cn: "绷带"
+      en: "Bandage"
+    material: PAPER
+    rarity: common
+    category: medical
+    supply_weight: 5
+    expedition_bonus: 0.03
+    use: "基础医疗物资，可作远征补给。"
+    description:
+      zh_cn: "不算干净，但总比没有强。需求文档 4.5 点名的物资。"
+      en: "Not exactly sterile, but better than nothing."
+  radio:
+    name:
+      zh_cn: "便携式收音机"
+      en: "Portable radio"
+    material: COMPASS
+    rarity: rare
+    category: tool
+    supply_weight: 2.2
+    expedition_bonus: 0.05
+    use: "收听广播、接收军队救援频道，也是多个彩蛋的钥匙。"
+    description:
+      zh_cn: "沙沙的电流声里，也许藏着军队的救援信号，或者来自星星的低语。"
+      en: "Static, news, military rescue signals, and whispers from the stars."
+  torch:
+    name:
+      zh_cn: "手电筒"
+      en: "Flashlight"
+    material: TORCH
+    rarity: common
+    category: tool
+    supply_weight: 3.5
+    expedition_bonus: 0.08
+    use: "照明与联络飞机；队伍里有它，远征更稳妥。"
+    description:
+      zh_cn: "电池不太耐用，但一束光足以让救援飞机的飞行员看见你。"
+      en: "The batteries are questionable, but the beam still works."
+  gasmask:
+    name:
+      zh_cn: "防毒面具"
+      en: "Gas mask"
+    material: IRON_HELMET
+    rarity: uncommon
+    category: tool
+    supply_weight: 3
+    expedition_bonus: 0.08
+    use: "抵御泄漏的绿色黏液；处理危险箱体时必不可少。"
+    description:
+      zh_cn: "滤罐上有一道划痕，但橡胶边缘依然密封。"
+      en: "Scratched canister, yet the rubber seal still holds."
+  map:
+    name:
+      zh_cn: "地图"
+      en: "Map"
+    material: MAP
+    rarity: uncommon
+    category: tool
+    supply_weight: 2.8
+    expedition_bonus: 0.10
+    use: "军队最终救援的必要条件之一，也能指引藏宝地点。"
+    description:
+      zh_cn: "镇子的街区图，背面被人用红笔画了一个大大的 X。"
+      en: "A street map of town with a big red X on the back."
+  axe:
+    name:
+      zh_cn: "斧头"
+      en: "Axe"
+    material: IRON_AXE
+    rarity: uncommon
+    category: tool
+    supply_weight: 2.6
+    expedition_bonus: 0.05
+    use: "击退袭击者、清理鼠患和蟑螂。"
+    description:
+      zh_cn: "斧刃还算锋利。既能劈柴，也能让不怀好意的访客重新考虑礼貌问题。"
+      en: "Sharp enough for firewood and for convincing unwelcome visitors."
+  gun:
+    name:
+      zh_cn: "猎枪"
+      en: "Rifle"
+    material: CROSSBOW
+    rarity: rare
+    category: weapon
+    supply_weight: 1.8
+    expedition_bonus: 0.15
+    use: "配合弹药击退劫匪；单独携带没有任何威慑力。"
+    description:
+      zh_cn: "一把老式猎枪。没有弹药的时候，它和一根烧火棍差不多。"
+      en: "An old rifle. Without ammunition it is mostly a heavy stick."
+  ammo:
+    name:
+      zh_cn: "弹药"
+      en: "Ammunition"
+    material: ARROW
+    rarity: common
+    category: weapon
+    supply_weight: 4
+    expedition_bonus: 0.05
+    use: "猎枪的消耗品，也可用于驱赶变异鼠群。"
+    description:
+      zh_cn: "黄铜弹壳在避难所的灯光下闪闪发亮。"
+      en: "Brass cartridges glinting under the shelter lights."
+  cards:
+    name:
+      zh_cn: "扑克牌"
+      en: "Cards"
+    material: RED_DYE
+    rarity: common
+    category: fun
+    supply_weight: 4
+    expedition_bonus: 0.0
+    use: "娱乐与理智恢复；军队救援任务中用来留下联络标记。"
+    description:
+      zh_cn: "边角已经卷起的一副牌，少了一张方块七。"
+      en: "A worn deck, missing the seven of diamonds."
+  checkers:
+    name:
+      zh_cn: "跳棋"
+      en: "Checkers"
+    material: BLACK_DYE
+    rarity: common
+    category: fun
+    supply_weight: 4
+    expedition_bonus: 0.0
+    use: "与家人消磨时间；流浪商人愿意拿它换水。"
+    description:
+      zh_cn: "手工削出来的棋子，装在生锈的铁盒里。"
+      en: "Hand-carved pieces in a rusty tin."
+  handbook:
+    name:
+      zh_cn: "童军手册"
+      en: "Scout Handbook"
+    material: BOOK
+    rarity: common
+    category: fun
+    supply_weight: 3.5
+    expedition_bonus: 0.02
+    use: "睡前故事、驱赶蜘蛛的武器，也是野外生存的参考书。"
+    description:
+      zh_cn: "扉页上写着数字 13。用它可以拍扁大蜘蛛，也可以哄孩子入睡。"
+      en: "The number 13 is scribbled on the first page."
+  spray:
+    name:
+      zh_cn: "杀虫喷雾"
+      en: "Bug spray"
+    material: SPIDER_EYE
+    rarity: common
+    category: tool
+    supply_weight: 4
+    expedition_bonus: 0.04
+    use: "对付辐射蟑螂、蜘蛛，必要时也能喷向劫匪的眼睛。"
+    description:
+      zh_cn: "标签被腐蚀了一半，喷头倒是还能用。"
+      en: "The label is half eaten away, but the nozzle still works."
+  harmonica:
+    name:
+      zh_cn: "口琴"
+      en: "Harmonica"
+    material: IRON_INGOT
+    rarity: common
+    category: fun
+    supply_weight: 3
+    expedition_bonus: 0.0
+    use: "安抚情绪；吹响它，也许会引来意想不到的听众。"
+    description:
+      zh_cn: "琴格里还留着铁锈味。吹一首蓝调，给末日一点节奏。"
+      en: "It still tastes of rust. Play the blues to the wasteland."
+  padlock:
+    name:
+      zh_cn: "挂锁"
+      en: "Padlock"
+    material: IRON_NUGGET
+    rarity: uncommon
+    category: tool
+    supply_weight: 3
+    expedition_bonus: 0.02
+    use: "加固避难所舱门，让袭击者多费一点力气。"
+    description:
+      zh_cn: "沉甸甸的铁锁。挡不住军队，但能挡住几只顺手牵羊的手。"
+      en: "A heavy iron lock."
+  suitcase:
+    name:
+      zh_cn: "行李箱"
+      en: "Suitcase"
+    material: CHEST
+    rarity: uncommon
+    category: tool
+    supply_weight: 2.2
+    expedition_bonus: 0.0
+    use: "装着旧文件和几件换洗衣物，堵漏时也能派上用场。"
+    description:
+      zh_cn: "皮革箱角已经磨白，里面或许还有没被烧掉的文件。"
+      en: "Scuffed leather corners, with a few old papers still inside."
+  cat_food:
+    name:
+      zh_cn: "猫粮"
+      en: "Cat food"
+    material: COD
+    rarity: uncommon
+    category: fun
+    supply_weight: 1.8
+    expedition_bonus: 0.0
+    use: "喂饱一只流浪猫。配合收音机，可能会有意外惊喜。"
+    description:
+      zh_cn: "一罐没有过期太久的鱼味猫粮。末日里，猫比人更挑剔。"
+      en: "A tin of fishy cat food that is not too far past its date."
+    easter: true
+  teddy_bear:
+    name:
+      zh_cn: "泰迪熊"
+      en: "Teddy bear"
+    material: LEATHER
+    rarity: common
+    category: fun
+    supply_weight: 1.5
+    expedition_bonus: 0.0
+    use: "蒂米的旧玩具，与相册一起能拼出全家的回忆。"
+    description:
+      zh_cn: "一只耳朵的缝线松了，绒毛上还留着烟灰的味道。"
+      en: "One ear is coming loose, and its fur still smells of smoke."
+    easter: true
+  photo_album:
+    name:
+      zh_cn: "相册"
+      en: "Photo album"
+    material: ITEM_FRAME
+    rarity: uncommon
+    category: fun
+    supply_weight: 1.2
+    expedition_bonus: 0.0
+    use: "记录着一家人灾前的笑容，与泰迪熊一起解锁隐藏回忆。"
+    description:
+      zh_cn: "塑料封皮被热气烤得发皱，里面的合影却还看得清。"
+      en: "The plastic cover warped in the heat, but the photos are clear."
+    easter: true
+  gold_cat_statue:
+    name:
+      zh_cn: "金猫雕像"
+      en: "Golden cat statue"
+    material: GOLD_INGOT
+    rarity: epic
+    category: treasure
+    supply_weight: 0.0
+    expedition_bonus: 0.0
+    use: "藏宝图终点的纪念品，也是一枚隐藏彩蛋。"
+    description:
+      zh_cn: "沉甸甸的金色小猫，底座刻着一行字：愿你有九条命。"
+      en: "A heavy golden cat. Its base reads: may you have nine lives."
+    easter: true
+  old_tv:
+    name:
+      zh_cn: "旧电视机"
+      en: "Old television"
+    material: OBSERVER
+    rarity: uncommon
+    category: tool
+    supply_weight: 1.5
+    expedition_bonus: 0.0
+    use: "没有信号，也许只是天线没修好。"
+    description:
+      zh_cn: "屏幕上有道裂纹。通上电后，雪花点里似乎藏着某个频道。"
+      en: "There is a crack in the screen. Among the static, a channel hides."
+    easter: true
+  coffee:
+    name:
+      zh_cn: "咖啡豆"
+      en: "Coffee beans"
+    material: COCOA_BEANS
+    rarity: common
+    category: food
+    supply_weight: 2
+    expedition_bonus: 0.0
+    use: "煮一杯热饮能安抚失眠的家人。"
+    description:
+      zh_cn: "密封罐里的咖啡豆还残留着香气，来自某个没能回家的人。"
+      en: "The sealed jar still smells of coffee, from someone who never came home."

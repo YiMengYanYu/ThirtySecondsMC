@@ -1,0 +1,22 @@
+# Gradle / Kotlin / IDE
+.gradle/
+build/
+out/
+.idea/
+*.iml
+
+# 冒烟测试服务端、机器人、日志与报告（需求 11：一律不提交）
+smoke/
+tools/bot/
+tools/smoke_boot.py
+tools/run_bot_server.py
+tools/resume_smoke.py
+tools/migration_smoke.py
+*.log
+
+# 从本机原版游戏提取的中间文本（含原版文本，不随仓库分发）
+extract/
+
+# 本机工具链与临时链接
+tools/ilspy/
+tools/__pycache__/

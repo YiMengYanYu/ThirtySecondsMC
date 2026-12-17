@@ -1,0 +1,21 @@
+name: ThirtySecondsMC
+version: '${version}'
+main: org.ymyu.thirtySecondsMC.ThirtySecondsMC
+api-version: '1.20'
+authors: [ ymyu ]
+description: 《30秒·末日余生》——纯箱子 UI、零侵入的末日生存小游戏。
+commands:
+  30s:
+    description: 《30秒·末日余生》主指令
+    usage: /30s help
+    aliases: [ thirtyseconds, tsmc ]
+permissions:
+  thirtyseconds.use:
+    description: 开始/继续游戏、阅读手记、查看状态与彩蛋图鉴
+    default: true
+  thirtyseconds.fullgear:
+    description: 当 full_gear.require_permission 为 true 时使用满配开局
+    default: op
+  thirtyseconds.admin:
+    description: 重载数据与清空玩家插件存档
+    default: op
