@@ -1,6 +1,6 @@
 # ThirtySecondsMC ——《30秒·末日余生》
 
-把中文名字《60秒》的核心生存循环改编进 Minecraft 的 Spigot 插件：**30 秒箱子搜刮 → 避难所日循环 → 事件与选项 → 结局与彩蛋图鉴**。全程只使用虚拟箱子（Chest UI）与成书（Written Book），不放置方块、不生成实体、不改玩家属性、不改世界、不写玩家 NBT。
+把《60秒》的核心生存循环改编进 Minecraft 的 Spigot 插件：**30 秒箱子搜刮 → 避难所日循环 → 事件与选项 → 结局与彩蛋图鉴**。全程只使用虚拟箱子（Chest UI）与成书（Written Book），不放置方块、不生成实体、不改玩家属性、不改世界、不写玩家 NBT。
 
 - 插件名：`ThirtySecondsMC`
 - 版本：`1.0.0`（最终 jar 位于 `build/libs/ThirtySecondsMC-1.0.0.jar`）
