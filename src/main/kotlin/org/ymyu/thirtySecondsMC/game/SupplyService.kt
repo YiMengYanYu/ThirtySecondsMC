@@ -33,10 +33,21 @@ class SupplyService(private val plugin: ThirtySecondsMC) {
         state.points.clear()
         val slots = (0 until candidateSlots).toMutableList()
         java.util.Collections.shuffle(slots, session.random)
-        val count = plugin.configManager.supplySpots
-        for (i in 0 until minOf(count, slots.size)) {
-            val item = rollSupplyItem(session.random) ?: continue
-            state.points[slots[i]] = item
+        if (plugin.configManager.fixedPool) {
+            // 原版初始房屋就是这样一批固定物资：拿完就没了，不会凭空无限刷新
+            val pool = mutableListOf<String>()
+            for ((id, count) in plugin.configManager.fixedPoolItems) {
+                if (plugin.gameData.getItem(id) == null) continue
+                repeat(count.coerceAtMost(candidateSlots)) { if (pool.size < candidateSlots) pool.add(id) }
+            }
+            pool.shuffle(session.random)
+            for (i in pool.indices) state.points[slots[i]] = pool[i]
+        } else {
+            val count = plugin.configManager.supplySpots
+            for (i in 0 until minOf(count, slots.size)) {
+                val item = rollSupplyItem(session.random) ?: continue
+                state.points[slots[i]] = item
+            }
         }
     }
 
@@ -155,7 +166,7 @@ class SupplyService(private val plugin: ThirtySecondsMC) {
                 "bag", state.bag.size, "max", bagSize)
         }
         // 原版房子里物资远多于 10 件：默认拿走后立刻在其他空位补充一个新物资点，计时结束前可一直分批搬。
-        val spawned = if (plugin.configManager.refillPoints) respawnPoint(session, state) else null
+        val spawned = if (!plugin.configManager.fixedPool && plugin.configManager.refillPoints) respawnPoint(session, state) else null
         if (spawned != null) {
             val (newSlot, newId) = spawned
             plugin.gameData.getItem(newId)?.let { top.setItem(newSlot, pointItem(it)) }

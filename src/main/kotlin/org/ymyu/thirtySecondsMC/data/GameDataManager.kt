@@ -33,7 +33,18 @@ class GameDataManager(private val plugin: ThirtySecondsMC) {
     }
 
     private fun yaml(relative: String): YamlConfiguration {
-        val file = ResourceFiles.ensureMerged(plugin, relative)
+        val upgradeKeys = when (relative) {
+            "game/items.yml" -> setOf("items.firstaid.description.zh_cn")
+            "game/easter_eggs.yml" -> setOf(
+                "easter_eggs.disco_roach.source.zh_cn", "easter_eggs.morse_code.source.zh_cn",
+                "easter_eggs.tv_channel.source.zh_cn", "easter_eggs.dancing_cats.source.zh_cn",
+                "easter_eggs.hidden_behind_map.source.zh_cn", "easter_eggs.golden_cat.source.zh_cn",
+                "easter_eggs.family_memory.source.zh_cn", "easter_eggs.all_madness.source.zh_cn",
+                "easter_eggs.perfect_rescue.source.zh_cn"
+            )
+            else -> emptySet()
+        }
+        val file = ResourceFiles.ensureMerged(plugin, relative, upgradeKeys, "data_version", 2)
         if (!file.isFile) throw DataException("缺少内置或数据文件：$relative")
         return try {
             Files.newBufferedReader(file.toPath(), StandardCharsets.UTF_8).use { YamlConfiguration.loadConfiguration(it) }

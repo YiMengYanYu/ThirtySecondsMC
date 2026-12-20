@@ -3,6 +3,7 @@
 # require 为条件表达式：and / or / not、比较运算、has("物品")、flag("标记")、
 # status("角色","状态")、alive("角色")、all_alive、any_alive、day、alive_count 等。
 # 选项 action: expedition 会打开“远征准备”箱子；其余选项从 outcomes 按权重抽取结果。
+data_version: 2
 events:
   knock_knock:
     type: visitor
@@ -16,13 +17,13 @@ events:
         decision: yes
         outcomes:
           - ref: gift
-            weight: 3
-            effects: [ 'give:soup:2', 'give:water:1', 'sanity:all:3' ]
+            weight: 2
+            effects: [ 'give:soup:1', 'give:water:1', 'sanity:all:2' ]
           - ref: sick
             weight: 1
             effects: [ 'status:all:add:sick', 'sanity:all:-3' ]
           - ref: raid
-            weight: 1
+            weight: 2
             effects: [ 'status:dad:add:hurt', 'health:dad:-10', 'take:soup:1', 'sanity:all:-4' ]
       - id: ignore
         icon: BARRIER
@@ -109,8 +110,8 @@ events:
             weight: 2
             effects: [ 'take:soup:1', 'take:water:1', 'sanity:all:-4' ]
           - ref: gift
-            weight: 3
-            effects: [ 'give:radio:1', 'give:firstaid:1', 'give:water:2', 'sanity:all:6' ]
+            weight: 1
+            effects: [ 'give:firstaid:1', 'give:water:1', 'sanity:all:3' ]
       - id: turn_away
         icon: BARRIER
         outcomes:
@@ -177,10 +178,10 @@ events:
         icon: OAK_DOOR
         outcomes:
           - ref: wolverine_gift
-            weight: 3
-            effects: [ 'give:ammo:2', 'give:water:2', 'sanity:all:3' ]
-          - ref: wolverine_suspicious
             weight: 1
+            effects: [ 'give:ammo:1', 'give:water:1', 'sanity:all:2' ]
+          - ref: wolverine_suspicious
+            weight: 3
             effects: [ 'sanity:all:-2' ]
       - id: ignore
         icon: BARRIER
@@ -223,7 +224,7 @@ events:
         outcomes:
           - ref: patrol_help
             weight: 1
-            effects: [ 'give:soup:1', 'give:firstaid:1', 'defend:1', 'sanity:all:5' ]
+            effects: [ 'give:soup:1', 'sanity:all:4' ]
       - id: decline
         icon: BARRIER
         outcomes:
@@ -233,8 +234,8 @@ events:
 
   radio_broadcast:
     type: radio
-    weight: 400
-    min_day: 1
+    weight: 90
+    min_day: 10
     recurrence: 3
     require: 'has("radio") and not flag("army_signal")'
     options:
@@ -242,8 +243,14 @@ events:
         icon: COMPASS
         decision: yes
         outcomes:
+          - ref: radio_explode
+            weight: 15
+            effects: [ 'take:radio:1', 'sanity:all:-4' ]
+          - ref: radio_static
+            weight: 30
+            effects: [ 'sanity:all:1' ]
           - ref: army_contact
-            weight: 1
+            weight: 55
             effects: [ 'flag:set:army_signal', 'flag:set:radio_listened', 'sanity:all:4' ]
       - id: ignore
         icon: BARRIER
@@ -255,9 +262,9 @@ events:
 
   radio_news:
     type: radio
-    weight: 6
-    min_day: 1
-    recurrence: 6
+    weight: 2
+    min_day: 5
+    recurrence: 12
     require: 'has("radio") and not flag("army_signal")'
     options:
       - id: listen
@@ -265,7 +272,7 @@ events:
         outcomes:
           - ref: supply_pack
             weight: 3
-            effects: [ 'give:soup:1', 'give:water:1', 'sanity:all:3' ]
+            effects: [ 'sanity:all:2' ]
           - ref: conspiracy
             weight: 1
             effects: [ 'sanity:all:1' ]
@@ -301,9 +308,9 @@ events:
 
   rescue_mission1:
     type: rescue
-    weight: 220
-    min_day: 3
-    recurrence: 1
+    weight: 70
+    min_day: 12
+    recurrence: 2
     require: 'flag("army_signal") and flag_value("army_progress") == 0 and has("radio") and has("cards")'
     options:
       - id: leave_cards
@@ -311,8 +318,11 @@ events:
         decision: yes
         outcomes:
           - ref: cards_placed
-            weight: 1
-            effects: [ 'take:cards:1', 'flag:set:army_progress:1', 'sanity:all:5' ]
+            weight: 66
+            effects: [ 'take:cards:1', 'flag:set:army_progress:1', 'sanity:all:4' ]
+          - ref: cards_missed
+            weight: 34
+            effects: [ 'sanity:all:-2' ]
       - id: wait
         icon: BARRIER
         decision: no
@@ -323,9 +333,9 @@ events:
 
   rescue_mission2:
     type: rescue
-    weight: 220
-    min_day: 4
-    recurrence: 1
+    weight: 80
+    min_day: 13
+    recurrence: 2
     require: 'flag("army_signal") and flag_value("army_progress") == 1 and has("radio") and has("torch")'
     options:
       - id: signal_plane
@@ -333,8 +343,11 @@ events:
         decision: yes
         outcomes:
           - ref: plane_seen
-            weight: 1
-            effects: [ 'flag:set:army_progress:2', 'sanity:all:4' ]
+            weight: 66
+            effects: [ 'flag:set:army_progress:2', 'sanity:all:3' ]
+          - ref: plane_missed
+            weight: 34
+            effects: [ 'sanity:all:-2' ]
       - id: wait
         icon: BARRIER
         decision: no
@@ -345,9 +358,9 @@ events:
 
   rescue_mission3:
     type: rescue
-    weight: 300
-    min_day: 5
-    recurrence: 1
+    weight: 90
+    min_day: 14
+    recurrence: 2
     require: 'flag("army_signal") and flag_value("army_progress") == 2 and has("radio") and has("map")'
     options:
       - id: mark_perfect
@@ -357,14 +370,14 @@ events:
         outcomes:
           - ref: rescue_perfect
             weight: 1
-            effects: [ 'take:firstaid:1', 'flag:set:army_ready', 'flag:set:perfect_rescue', 'sanity:all:10' ]
+            effects: [ 'take:firstaid:1', 'take:map:1', 'flag:set:army_ready', 'flag:set:army_progress:3', 'flag:set:perfect_rescue', 'sanity:all:10' ]
       - id: mark_standard
         icon: MAP
         decision: yes
         outcomes:
           - ref: rescue_standard
             weight: 1
-            effects: [ 'flag:set:army_ready', 'sanity:all:5' ]
+            effects: [ 'take:map:1', 'flag:set:army_ready', 'flag:set:army_progress:3', 'sanity:all:4' ]
       - id: wait
         icon: BARRIER
         decision: no
@@ -373,10 +386,35 @@ events:
             weight: 1
             effects: []
 
+  rescue_final:
+    type: rescue
+    weight: 100
+    min_day: 15
+    recurrence: 2
+    require: 'flag("army_ready") and any_alive and not flag("army_arrived")'
+    options:
+      - id: open_door
+        icon: OAK_DOOR
+        decision: yes
+        outcomes:
+          - ref: rescue_arrived
+            weight: 65
+            effects: [ 'flag:set:army_arrived', 'sanity:all:8' ]
+          - ref: rescue_ambush
+            weight: 35
+            effects: [ 'take:soup:2', 'take:water:1', 'sanity:all:-8' ]
+      - id: stay_quiet
+        icon: BARRIER
+        decision: no
+        outcomes:
+          - ref: rescue_hesitate
+            weight: 1
+            effects: [ 'sanity:all:-3' ]
+
   fake_rescue:
     type: visitor
-    weight: 4
-    min_day: 5
+    weight: 3
+    min_day: 8
     recurrence: 12
     require: 'any_alive and not flag("army_ready")'
     options:
@@ -725,7 +763,7 @@ events:
         outcomes:
           - ref: drop_good
             weight: 1
-            effects: [ 'give:soup:2', 'give:water:2', 'sanity:all:5' ]
+            effects: [ 'give:soup:1', 'give:water:1', 'sanity:all:3' ]
           - ref: drop_trap
             weight: 1
             effects: [ 'status:dad:add:hurt', 'health:dad:-15', 'sanity:all:-4' ]
@@ -738,8 +776,8 @@ events:
 
   treasure_map:
     type: daily
-    weight: 30
-    min_day: 4
+    weight: 12
+    min_day: 6
     recurrence: 0
     require: 'has("map")'
     options:
@@ -872,8 +910,8 @@ events:
 
   glowing_goo:
     type: daily
-    weight: 120
-    min_day: 6
+    weight: 3
+    min_day: 10
     recurrence: 0
     require: 'has("gasmask") and present("son")'
     options:
@@ -882,8 +920,14 @@ events:
         decision: yes
         outcomes:
           - ref: goo_mutate
-            weight: 1
+            weight: 25
             effects: [ 'mutate:son', 'sanity:all:-8' ]
+          - ref: goo_sick
+            weight: 40
+            effects: [ 'status:son:add:sick', 'health:son:-20', 'sanity:all:-5' ]
+          - ref: goo_nothing
+            weight: 35
+            effects: [ 'sanity:all:-2' ]
       - id: leave
         icon: BARRIER
         decision: no
@@ -1116,11 +1160,288 @@ events:
             weight: 1
             effects: []
 
+  talk_son:
+    type: daily
+    weight: 5
+    min_day: 5
+    recurrence: 10
+    require: 'present("son") and any_alive'
+    options:
+      - id: talk
+        icon: SLIME_BALL
+        decision: yes
+        outcomes:
+          - ref: talk_son_good
+            weight: 1
+            effects: [ 'sanity:son:20' ]
+      - id: leave_alone
+        icon: BARRIER
+        decision: no
+        outcomes:
+          - ref: talk_son_skip
+            weight: 1
+            effects: [ 'sanity:son:-5' ]
+
+  talk_daughter:
+    type: daily
+    weight: 5
+    min_day: 5
+    recurrence: 10
+    require: 'present("daughter") and any_alive'
+    options:
+      - id: talk
+        icon: SUNFLOWER
+        decision: yes
+        outcomes:
+          - ref: talk_daughter_good
+            weight: 1
+            effects: [ 'sanity:daughter:20' ]
+      - id: leave_alone
+        icon: BARRIER
+        decision: no
+        outcomes:
+          - ref: talk_daughter_skip
+            weight: 1
+            effects: [ 'sanity:daughter:-5' ]
+
+  boredom:
+    type: daily
+    weight: 6
+    min_day: 5
+    recurrence: 9
+    require: 'any_alive and (has("cards") or has("checkers") or has("radio"))'
+    options:
+      - id: play_games
+        icon: PAPER
+        require: 'has("cards") or has("checkers")'
+        outcomes:
+          - ref: bored_games
+            weight: 1
+            effects: [ 'sanity:all:8' ]
+      - id: listen_radio
+        icon: COMPASS
+        require: 'has("radio")'
+        outcomes:
+          - ref: bored_radio
+            weight: 1
+            effects: [ 'sanity:all:5' ]
+      - id: stare_wall
+        icon: BARRIER
+        outcomes:
+          - ref: bored_wall
+            weight: 1
+            effects: [ 'sanity:all:-3' ]
+
+  birthday_party:
+    type: daily
+    weight: 4
+    min_day: 5
+    recurrence: 0
+    require: 'present("son") and any_alive'
+    options:
+      - id: gift_kit
+        icon: PAPER
+        require: 'has("firstaid")'
+        outcomes:
+          - ref: birthday_kit
+            weight: 1
+            effects: [ 'take:firstaid:1', 'sanity:son:25', 'health:son:10' ]
+      - id: gift_handbook
+        icon: BOOK
+        require: 'has("handbook")'
+        outcomes:
+          - ref: birthday_handbook
+            weight: 1
+            effects: [ 'sanity:son:25' ]
+      - id: no_gift
+        icon: BARRIER
+        outcomes:
+          - ref: birthday_none
+            weight: 1
+            effects: [ 'sanity:son:-15' ]
+
+  childhood_run:
+    type: daily
+    weight: 4
+    min_day: 14
+    recurrence: 0
+    require: 'present("son") and any_alive'
+    options:
+      - id: allow_outside
+        icon: OAK_DOOR
+        decision: yes
+        outcomes:
+          - ref: child_returns
+            weight: 65
+            effects: [ 'sanity:son:25', 'sanity:all:5' ]
+          - ref: child_scared
+            weight: 35
+            effects: [ 'status:son:add:hurt', 'health:son:-12', 'sanity:son:-10', 'sanity:all:-4' ]
+      - id: refuse
+        icon: BARRIER
+        decision: no
+        outcomes:
+          - ref: child_refused
+            weight: 1
+            effects: [ 'sanity:son:-20' ]
+
+  panic_attack:
+    type: daily
+    weight: 4
+    min_day: 4
+    recurrence: 0
+    require: 'any_alive'
+    options:
+      - id: open_briefly
+        icon: OAK_DOOR
+        decision: yes
+        outcomes:
+          - ref: panic_air
+            weight: 1
+            effects: [ 'sanity:all:-4', 'status:dad:add:sick', 'health:dad:-8' ]
+      - id: keep_closed
+        icon: BARRIER
+        decision: no
+        outcomes:
+          - ref: panic_closed
+            weight: 1
+            effects: [ 'sanity:all:-6' ]
+
+  noises:
+    type: daily
+    weight: 5
+    min_day: 3
+    recurrence: 8
+    require: 'any_alive and (has("cards") or has("checkers"))'
+    options:
+      - id: distract
+        icon: PAPER
+        require: 'has("cards") or has("checkers")'
+        outcomes:
+          - ref: noise_distracted
+            weight: 1
+            effects: [ 'sanity:all:5' ]
+      - id: investigate
+        icon: COMPASS
+        outcomes:
+          - ref: noise_scare
+            weight: 1
+            effects: [ 'sanity:all:-10' ]
+
+  robbery_moral:
+    type: daily
+    weight: 4
+    min_day: 10
+    recurrence: 0
+    require: 'any_alive and (has("soup") or has("water"))'
+    options:
+      - id: raid_others
+        icon: CROSSBOW
+        decision: yes
+        outcomes:
+          - ref: raid_others_guilt
+            weight: 1
+            effects: [ 'give:soup:2', 'give:water:2', 'sanity:all:-15' ]
+      - id: refuse
+        icon: BARRIER
+        decision: no
+        outcomes:
+          - ref: raid_others_refuse
+            weight: 1
+            effects: [ 'sanity:all:4' ]
+
+  manhole:
+    type: daily
+    weight: 4
+    min_day: 8
+    recurrence: 0
+    require: 'any_alive'
+    options:
+      - id: open_manhole
+        icon: TORCH
+        require: 'has("torch") or has("axe")'
+        outcomes:
+          - ref: manhole_croc
+            weight: 60
+            effects: [ 'status:dad:add:hurt', 'health:dad:-22', 'sanity:all:-4' ]
+          - ref: manhole_empty
+            weight: 40
+            effects: [ 'sanity:all:2' ]
+      - id: seal_manhole
+        icon: BARRIER
+        outcomes:
+          - ref: manhole_sealed
+            weight: 1
+            effects: [ 'sanity:all:-2' ]
+
+  fishcase:
+    type: daily
+    weight: 4
+    min_day: 20
+    recurrence: 0
+    require: 'has("suitcase") and any_alive'
+    options:
+      - id: try_fishing
+        icon: COMPASS
+        outcomes:
+          - ref: fishcase_ruined
+            weight: 1
+            effects: [ 'take:suitcase:1', 'sanity:all:-3' ]
+      - id: keep_suitcase
+        icon: BARRIER
+        outcomes:
+          - ref: fishcase_skip
+            weight: 1
+            effects: [ 'sanity:all:-1' ]
+
+  soup_thief:
+    type: daily
+    weight: 4
+    min_day: 10
+    recurrence: 0
+    require: 'has("soup") and any_alive'
+    options:
+      - id: investigate
+        icon: COMPASS
+        outcomes:
+          - ref: thief_investigated
+            weight: 1
+            effects: [ 'sanity:all:-8' ]
+      - id: let_go
+        icon: BARRIER
+        outcomes:
+          - ref: thief_ignored
+            weight: 1
+            effects: [ 'sanity:all:-2' ]
+
+  graffiti_treasure:
+    type: daily
+    weight: 4
+    min_day: 3
+    recurrence: 0
+    require: 'any_alive'
+    options:
+      - id: follow
+        icon: MAP
+        outcomes:
+          - ref: graffiti_found
+            weight: 70
+            effects: [ 'give:soup:1', 'give:water:1', 'sanity:all:4' ]
+          - ref: graffiti_nothing
+            weight: 30
+            effects: [ 'sanity:all:-3' ]
+      - id: ignore
+        icon: BARRIER
+        outcomes:
+          - ref: graffiti_ignored
+            weight: 1
+            effects: []
+
   expedition_call:
     type: expedition
-    weight: 80
-    min_day: 2
-    recurrence: 4
+    weight: 40
+    min_day: 3
+    recurrence: 6
     require: 'any_alive'
     options:
       - id: send_expedition

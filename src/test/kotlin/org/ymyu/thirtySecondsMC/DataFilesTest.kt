@@ -141,7 +141,7 @@ class DataFilesTest {
         }
 
         val base = GameSession(UUID.randomUUID())
-        base.addItem("radio", 1); base.addItem("map", 1); base.setFlag("army_ready", 1); base.setFlag("perfect_rescue", 1)
+        base.addItem("radio", 1); base.addItem("map", 1); base.setFlag("army_ready", 1); base.setFlag("army_arrived", 1); base.setFlag("perfect_rescue", 1)
         base.state = org.ymyu.thirtySecondsMC.model.GameState.RESULT
         base.endingId = "army_rescue"
         assertTrue("army_rescue" in matched(base))

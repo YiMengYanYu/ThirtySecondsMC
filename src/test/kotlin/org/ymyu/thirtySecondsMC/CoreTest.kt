@@ -192,6 +192,8 @@ class SessionCodecTest {
         s.lastUsedDay["knock_knock"] = 7
         s.character(Role.MOM).hunger = 33
         s.character(Role.MOM).thirst = 44
+        s.character(Role.MOM).daysSinceFood = 3
+        s.character(Role.MOM).daysSinceWater = 2
         s.character(Role.MOM).health = 55
         s.character(Role.MOM).sanity = 66
         s.character(Role.MOM).add(Status.SICK)
@@ -213,6 +215,8 @@ class SessionCodecTest {
         assertEquals(3, restored.flagValue("army_progress"))
         assertEquals(7, restored.lastUsedDay["knock_knock"])
         assertEquals(33, restored.character(Role.MOM).hunger)
+        assertEquals(3, restored.character(Role.MOM).daysSinceFood)
+        assertEquals(2, restored.character(Role.MOM).daysSinceWater)
         assertTrue(restored.character(Role.MOM).has(Status.SICK))
         assertTrue(restored.character(Role.SON).has(Status.MUTANT))
         assertFalse(restored.character(Role.DAD).isAlive())

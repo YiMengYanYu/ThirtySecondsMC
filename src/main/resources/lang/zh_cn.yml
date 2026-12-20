@@ -139,6 +139,8 @@ storage.confirm: "&a&l收好物资，开始配给"
 storage.confirm_lore: "&7点击进入今天的晨间配给。"
 
 event.title: "&8事件 &7| &f{title}"
+event.choice_title: "&8末日抉择"
+event.choice_header: "&6&l你要怎么做？"
 event.day_lore: "&7第 {day} 天"
 event.book_hint: "&8剧情先写入手记；合上手记并移动/按键后，自动回到这个箱子。"
 event.click_lore: "&e▶ 点击做出选择"

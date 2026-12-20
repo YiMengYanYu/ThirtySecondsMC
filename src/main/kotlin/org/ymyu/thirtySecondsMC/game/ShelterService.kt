@@ -358,13 +358,23 @@ class ShelterService(private val plugin: ThirtySecondsMC) {
         val waterPlan = RationMath.plan(session.waterCarry, session.itemCount(waterId), waterCount)
         session.takeItem(foodId, foodPlan.cansUsed); session.takeItem(waterId, waterPlan.cansUsed)
         session.foodCarry = foodPlan.carryAfter; session.waterCarry = waterPlan.carryAfter
-        for (role in session.rationFood.toList()) {
+        // 记录连续断粮/断水天数：原版只给实际吃到/喝到的人清零，没分到的人第二天继续累计
+        for (role in Role.values()) {
             val c = session.character(role)
-            if (c.isPresent()) { c.hunger += plugin.configManager.foodRestore; c.sanity += plugin.configManager.sanityFromRation }
-        }
-        for (role in session.rationWater.toList()) {
-            val c = session.character(role)
-            if (c.isPresent()) c.thirst += plugin.configManager.waterRestore
+            if (!c.isPresent()) continue
+            if (role in session.rationFood) {
+                c.daysSinceFood = 0
+                c.hunger += plugin.configManager.foodRestore
+                c.sanity += plugin.configManager.sanityFromRation
+            } else {
+                c.daysSinceFood += 1
+            }
+            if (role in session.rationWater) {
+                c.daysSinceWater = 0
+                c.thirst += plugin.configManager.waterRestore
+            } else {
+                c.daysSinceWater += 1
+            }
         }
         // 急救包同时只能指定一人（与原版 MedkitTarget 一致），确认时消耗 1 个并处理其伤病
         val medkitRole = session.medkitTarget?.takeIf { role ->
@@ -437,8 +447,7 @@ class ShelterService(private val plugin: ThirtySecondsMC) {
             runEvening(player, session); return
         }
         val locale = plugin.lang.locale
-        val title = plugin.stories.text(locale, "events.${event.id}.title")
-        plugin.journal.append(session, plugin.lang.tr("journal.event_header", "title", title))
+        // 不把手记事件标题写进正文：原版翻开日记时先看到的是当事人的叙述，标题会提前泄露接下来要面对什么
         plugin.journal.append(session, plugin.stories.randomFormatted(locale, "events.${event.id}.narrations", session.random))
         session.lastUsedDay[event.id] = session.day
         session.eventsDone += 1
@@ -528,7 +537,7 @@ class ShelterService(private val plugin: ThirtySecondsMC) {
 
     fun openEventChoice(player: Player, session: GameSession, event: EventDef) {
         val locale = plugin.lang.locale
-        var title = plugin.lang.tr("event.title", "title", plugin.stories.text(locale, "events.${event.id}.title"))
+        var title = plugin.lang.tr("event.choice_title")
         if (title.length > 30) title = title.substring(0, 30)
         if (plugin.ui.isOpen(player, UIType.EVENT)) {
             plugin.ui.topInventory(player, UIType.EVENT)?.let { paintEvent(it, session, event); return }
@@ -542,8 +551,8 @@ class ShelterService(private val plugin: ThirtySecondsMC) {
     private fun paintEvent(inv: Inventory, session: GameSession, event: EventDef) {
         for (i in 0 until inv.size) inv.setItem(i, ItemBuilder.pane("BLACK_STAINED_GLASS_PANE"))
         val locale = plugin.lang.locale
-        val title = plugin.stories.text(locale, "events.${event.id}.title")
-        inv.setItem(4, ItemBuilder.make(Material.PAPER, "&6&l$title", listOf(
+        val eventTitle = plugin.stories.text(locale, "events.${event.id}.title")
+        inv.setItem(4, ItemBuilder.make(Material.PAPER, "&6&l$eventTitle", listOf(
             plugin.lang.tr("event.day_lore", "day", session.day),
             plugin.lang.tr("event.book_hint")
         )))
@@ -828,28 +837,53 @@ class ShelterService(private val plugin: ThirtySecondsMC) {
         session.stage = Stage.EVENING
         val random = session.random
         val locale = plugin.lang.locale
+        val cm = plugin.configManager
         val deaths = mutableListOf<Role>()
         for (role in Role.values()) {
             val c = session.character(role)
             if (!c.isPresent()) continue
-            c.hunger -= plugin.configManager.hungerDecay
-            c.thirst -= plugin.configManager.thirstDecay
+            // 原版式饱食：吃过饭的人当天已经恢复；断粮第一天靠身体储备，连续两天起开始按天数惩罚
+            if (c.daysSinceFood == 1) c.hunger -= cm.hungerLossPerMissedDay
+            else if (c.daysSinceFood >= 2) c.hunger -= c.daysSinceFood * cm.hungerLossPerMissedDay
+            // 原版式口渴：喝水的人慢慢补回水分；连续不喝水会快速见底，并在超过耐受天数时死亡
+            if (c.daysSinceWater == 0) c.thirst += 5 else c.thirst -= 25
+            if (c.daysSinceWater > cm.thirstDeathDays) {
+                c.kill()
+                deaths.add(role)
+                continue
+            }
             var damage = 0
-            if (c.hunger <= 0) damage += plugin.configManager.starvationDamage
-            else if (c.hunger < plugin.configManager.hungerSickThreshold && random.nextInt(100) < plugin.configManager.hungerSickChance) c.add(Status.SICK)
-            if (c.thirst <= 0) damage += plugin.configManager.dehydrationDamage
-            else if (c.thirst < plugin.configManager.thirstSickThreshold && random.nextInt(100) < plugin.configManager.thirstSickChance) c.add(Status.SICK)
-            if (c.has(Status.SICK)) damage += plugin.configManager.sickDamage
-            if (c.has(Status.HURT)) damage += plugin.configManager.hurtDamage
+            if (c.hunger <= 0) damage += cm.starvationDamage
+            else if (c.hunger < cm.hungerWeakThreshold) damage += maxOf(2, (cm.hungerWeakThreshold - c.hunger) / 3)
+            if (c.hunger < cm.hungerSickThreshold && random.nextInt(100) < cm.hungerSickChance) c.add(Status.SICK)
+            if (c.thirst < cm.thirstSickThreshold && random.nextInt(100) < cm.thirstSickChance) c.add(Status.SICK)
+            // 健康太差会被拖成疾病；长期带病、带伤每天都会消耗 1..5 / 1..10 点健康
+            if (!c.has(Status.SICK) && c.health < cm.sickThreshold && random.nextInt(100) < 50) c.add(Status.SICK)
+            if (c.has(Status.SICK)) {
+                damage += cm.sickDamageMin + random.nextInt(maxOf(1, cm.sickDamageMax - cm.sickDamageMin + 1))
+                if (c.health >= 65 && random.nextInt(100) < cm.sickRecoveryChance) c.remove(Status.SICK)
+            }
+            if (c.has(Status.HURT)) {
+                damage += cm.hurtDamageMin + random.nextInt(maxOf(1, cm.hurtDamageMax - cm.hurtDamageMin + 1))
+            }
+            if (damage > 0) c.health -= damage
+            else if (!c.has(Status.SICK) && !c.has(Status.HURT) && c.hunger >= cm.hungerWeakThreshold && c.thirst >= cm.thirstSickThreshold) {
+                c.health += cm.naturalRegenMin + random.nextInt(maxOf(1, cm.naturalRegenMax - cm.naturalRegenMin + 1))
+            }
+            c.sanity -= cm.sanityDecay
             if (c.isCrazy()) c.sanity -= 2
-            val healthy = c.hunger >= 60 && c.thirst >= 60 && !c.has(Status.SICK) && !c.has(Status.HURT)
-            if (damage > 0) c.health -= damage else if (healthy) c.health += plugin.configManager.naturalRegen
-            c.sanity -= plugin.configManager.sanityDecay
-            if (c.sanity <= plugin.configManager.crazyThreshold) c.add(Status.CRAZY)
-            else if (c.has(Status.CRAZY) && c.sanity >= plugin.configManager.crazyRecoverThreshold) c.remove(Status.CRAZY)
+            if (c.sanity <= cm.crazyThreshold) c.add(Status.CRAZY)
+            else if (c.has(Status.CRAZY) && c.sanity >= cm.crazyRecoverThreshold) c.remove(Status.CRAZY)
             if (c.health <= 0) { c.kill(); deaths.add(role) }
         }
-        session.daysSurvived = maxOf(session.daysSurvived, session.day - plugin.configManager.startDay + 1)
+        // 原版：只剩最后一名幸存者时，孤独会把他逼疯
+        val lastOnes = Role.values().map { session.character(it) }.filter { it.isPresent() }
+        if (lastOnes.size == 1) {
+            val lone = lastOnes.first()
+            lone.sanity = minOf(lone.sanity, maxOf(1, cm.crazyThreshold - 1))
+            lone.add(Status.CRAZY)
+        }
+        session.daysSurvived = maxOf(session.daysSurvived, session.day - cm.startDay + 1)
         for (dead in deaths) plugin.journal.append(session, plugin.stories.formatted(locale, "system.death", "name", plugin.lang.tr("role.${dead.id}")))
         plugin.journal.append(session, plugin.stories.formatted(locale, "system.evening_summary", "day", session.day, "alive", session.aliveCount()))
         val profile = plugin.playerData.get(session.playerId)

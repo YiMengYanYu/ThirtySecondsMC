@@ -25,9 +25,8 @@ class EggManager(private val plugin: ThirtySecondsMC) {
             try { EffectEngine.apply(session, egg.rewards) } catch (ex: RuntimeException) {
                 plugin.logger.warning("彩蛋 ${egg.id} 的奖励发放失败：${ex.message}")
             }
-            val unlockLine = plugin.stories.formatted(locale, "egg.${egg.id}.unlock", "name", name)
-            plugin.journal.append(session, plugin.lang.tr("egg.unlock_journal_title", "name", name) + "\n" + unlockLine)
-            if (player != null) plugin.lang.plain(player, "egg.unlocked", "name", name, "hint", hint)
+        // 彩蛋解锁只在聊天栏提示并写入图鉴；不往当天手记里塞“【彩蛋解锁 · 某某】”这种标题，避免提前剧透
+        if (player != null) plugin.lang.plain(player, "egg.unlocked", "name", name, "hint", hint)
             unlocked.add(egg)
         }
         if (unlocked.isNotEmpty()) plugin.playerData.save(profile)

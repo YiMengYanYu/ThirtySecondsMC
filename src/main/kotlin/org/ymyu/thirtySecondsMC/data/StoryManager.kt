@@ -17,7 +17,7 @@ class StoryManager(private val plugin: ThirtySecondsMC) {
 
     fun reload() {
         trees.clear()
-        ResourceFiles.ensureMerged(plugin, "stories/zh_cn.yml")
+        ResourceFiles.resetIfOlder(plugin, "stories/zh_cn.yml", "data_version", 2)
         for (file in ResourceFiles.yamlFiles(plugin, "stories")) {
             val locale = file.name.removeSuffix(".yml").lowercase(Locale.ROOT)
             try {

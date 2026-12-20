@@ -2,6 +2,7 @@
 # 所有游戏数值均可在本文件调整；修改后执行 /30s reload 即可热重载。
 # 文本位于 lang/（界面）与 stories/（全部剧情），玩法数据位于 game/。
 
+config_version: 2
 lang: zh_cn
 
 scavenge:
@@ -9,11 +10,31 @@ scavenge:
   time_seconds: 30
   # 6×9 箱子网格（游戏固定为 54 格）
   grid: 54
-  # 物质点数量，限制 6..20
-  supply_spots: 10
-  # true：拿走后立刻在别处补充一个新物资点（房子里的东西拿不完，模拟原版满屋物资）；
-  # false：只生成 supply_spots 件，全部拿完后立刻结算并进入避难所，不等倒计时。
-  refill_points: true
+  # fixed_pool=true：按下面 pool 的固定清单生成初始房屋物资，拿完立刻结算（原版默认，共 31 件）
+  # fixed_pool=false：不按清单，随机生成 supply_spots 个物资点（6..44）
+  fixed_pool: true
+  supply_spots: 31
+  # 仅 fixed_pool=false 时生效。true 为旧版无限补点玩法，false 为有限池
+  refill_points: false
+  # 原版初始房屋：8 罐头汤、8 瓶装水，以及每样 1 件的工具和特殊物资
+  pool:
+    soup: 8
+    water: 8
+    firstaid: 1
+    radio: 1
+    map: 1
+    torch: 1
+    gasmask: 1
+    gun: 1
+    ammo: 1
+    axe: 1
+    spray: 1
+    harmonica: 1
+    handbook: 1
+    cards: 1
+    checkers: 1
+    padlock: 1
+    suitcase: 1
   # 物质点换格间隔（20 tick = 1 秒），默认 4 秒，限制 1..10 秒
   refresh_ticks: 80
   # 背包格数，限制 4..9
@@ -21,22 +42,22 @@ scavenge:
 
 full_gear:
   enabled: true
-  # true 时必须拥有 thirtyseconds.fullgear 才能 /30s start full
-  require_permission: false
+  # 满配是给服主做活动/调试用的后备开局，默认只有管理员能用
+  require_permission: true
   items:
-    # 满配模式直接给足全家约 20 天的口粮与全套工具
-    soup: 80
-    water: 80
-    firstaid: 3
-    bandage: 4
+    # 满配也只给 24 天基础口粮，不是无限物资；正常搜刮建议走 /30s start
+    soup: 24
+    water: 24
+    firstaid: 2
+    bandage: 2
     radio: 1
     map: 1
     torch: 1
     gasmask: 1
     gun: 1
-    ammo: 6
+    ammo: 4
     axe: 1
-    spray: 2
+    spray: 1
     harmonica: 1
     handbook: 1
     cards: 1
@@ -58,33 +79,41 @@ shelter:
   events_per_day_max: 3
   food_item: soup
   water_item: water
-  food_restore: 45
-  water_restore: 50
-  hunger_decay: 18
-  thirst_decay: 24
-  starvation_damage: 10
-  dehydration_damage: 16
-  sick_damage: 4
-  hurt_damage: 3
-  sanity_decay: 2
+  # 每人每餐 1/4 罐；一顿饭只恢复 10 点饱食，缺水按连续未饮水天数计算
+  food_restore: 10
+  water_restore: 25
+  # 连续未进食的惩罚：断粮第 1 天身体还能撑住，从第 2 天起每天按天数扣饱食
+  hunger_loss_per_missed_day: 4
+  hunger_weak_threshold: 35
+  # 连续几天完全不喝水会死亡（原版为 >4 天，即最多撑 4 天）
+  thirst_death_days: 4
+  starvation_damage: 12
+  sick_damage_min: 1
+  sick_damage_max: 5
+  hurt_damage_min: 1
+  hurt_damage_max: 10
+  natural_regen_min: 1
+  natural_regen_max: 5
+  sick_threshold: 35
+  sick_recovery_chance: 25
+  sanity_decay: 0
   crazy_threshold: 20
   crazy_recover_threshold: 35
-  hunger_sick_threshold: 25
-  thirst_sick_threshold: 25
-  hunger_sick_chance: 18
-  thirst_sick_chance: 24
-  natural_regen: 2
+  hunger_sick_threshold: 35
+  thirst_sick_threshold: 35
+  hunger_sick_chance: 15
+  thirst_sick_chance: 20
   sanity_from_ration: 0
 expedition:
   max_supplies: 3
-  base_success_chance: 0.55
+  base_success_chance: 0.45
   min_chance: 0.15
-  max_chance: 0.95
+  max_chance: 0.85
   role_bonus:
-    dad: 0.08
-    mom: 0.05
-    daughter: -0.04
-    son: -0.08
+    dad: 0.06
+    mom: 0.03
+    daughter: -0.06
+    son: -0.10
   reward_min: 1
   reward_max: 2
   # 成功带回的物资权重（物品 ID 必须存在于 items.yml）
@@ -111,13 +140,13 @@ expedition:
     photo_album: 1
     old_tv: 1
   failure_weights:
-    hurt: 50
+    hurt: 40
     sick: 20
     missing: 20
-    dead: 10
-  failure_health_loss: 20
-  tired_hunger: 10
-  tired_thirst: 10
+    dead: 20
+  failure_health_loss: 25
+  tired_hunger: 15
+  tired_thirst: 15
 
 book:
   # 排版：每行显示宽度（ASCII=1，中文/全角=2）

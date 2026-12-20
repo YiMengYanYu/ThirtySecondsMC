@@ -72,6 +72,28 @@ object ResourceFiles {
         return target
     }
 
+    /** 内置资源带版本号且比本地副本新时，整份刷新为内置内容（用于剧情文本这类强一致的资源）。 */
+    fun resetIfOlder(plugin: JavaPlugin, relativePath: String, versionKey: String, versionValue: Int): File {
+        val target = ensure(plugin, relativePath)
+        if (!target.isFile) return target
+        val input = plugin.getResource(relativePath.replace('\\', '/')) ?: return target
+        try {
+            val defaults = YamlConfiguration.loadConfiguration(InputStreamReader(input, StandardCharsets.UTF_8))
+            val bundledVersion = defaults.getInt(versionKey, 0)
+            if (bundledVersion <= 0) return target
+            val userVersion = YamlConfiguration.loadConfiguration(target).getInt(versionKey, 0)
+            if (userVersion < bundledVersion) {
+                plugin.getResource(relativePath.replace('\\', '/'))?.use { stream ->
+                    Files.copy(stream, target.toPath(), StandardCopyOption.REPLACE_EXISTING)
+                }
+                plugin.logger.info("已把 $relativePath 升级到内置版本 $bundledVersion")
+            }
+        } catch (ex: Exception) {
+            plugin.logger.warning("升级 $relativePath 失败：${ex.message}")
+        }
+        return target
+    }
+
     fun yamlFiles(plugin: JavaPlugin, relativeDir: String, vararg bundledDefaults: String): List<File> {
         bundledDefaults.forEach { ensure(plugin, "$relativeDir/$it") }
         val dir = File(plugin.dataFolder, relativeDir)

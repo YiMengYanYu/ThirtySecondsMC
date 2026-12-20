@@ -1,5 +1,6 @@
 # 彩蛋定义：condition 达成后自动解锁，rewards 只发放一次。
 # 条件表达式变量 ending 可在结局触发时使用；source 记录原版出处或改编依据。
+data_version: 2
 easter_eggs:
   disco_roach:
     rarity: rare
@@ -12,7 +13,7 @@ easter_eggs:
       zh_cn: "带着口琴在避难所里吹一首曲子，看看墙缝里会钻出什么。"
       en: "Play a tune on your harmonica and watch the cracks in the walls."
     source:
-      zh_cn: "原版事件 srv_discoroach1、成就 ach_disco（Disco Roach）"
+      zh_cn: "在避难所里吹响口琴，连墙缝里的蟑螂都会跟着节拍起舞。"
       en: "Original event srv_discoroach1 and achievement ach_disco"
     rewards: [ 'sanity:all:8' ]
 
@@ -27,7 +28,7 @@ easter_eggs:
       zh_cn: "在沙沙的电流声里耐心辨认那些重复的滴答声。"
       en: "Be patient with the beeping hidden beneath the static."
     source:
-      zh_cn: "原版事件 srv_spacesignal3、资源字符串 Morse（电台滴答与口琴演奏）"
+      zh_cn: "耐心辨认电台里的滴答声，再用口琴把旋律接下去。"
       en: "Original event srv_spacesignal3 and resource string Morse"
     rewards: [ 'sanity:all:5' ]
 
@@ -42,7 +43,7 @@ easter_eggs:
       zh_cn: "旧电视的雪花屏不是坏了，只需要把天线修好。"
       en: "The static on the old TV is not damage; the antenna just needs fixing."
     source:
-      zh_cn: "需求文档 4.8 点名彩蛋（电视机频道）· 旧电视机物品改编"
+      zh_cn: "修好旧电视的天线，看看雪花屏背后藏着哪个频道。"
       en: "Requirement document easter egg (TV channel) adapted as the old_tv item"
     rewards: [ 'sanity:all:5' ]
 
@@ -57,7 +58,7 @@ easter_eggs:
       zh_cn: "猫粮、收音机里的音乐，还有一只愿意赏脸的流浪猫。"
       en: "Cat food, music from the radio, and one stray willing to dance."
     source:
-      zh_cn: "需求文档 4.8 点名彩蛋（跳舞的猫）· 结合原版 srv_discoroach 的动物起舞灵感"
+      zh_cn: "让猫粮、收音机和一只愿意赏脸的流浪猫凑到一起。"
       en: "Requirement document easter egg (dancing cats), inspired by srv_discoroach"
     rewards: [ 'sanity:all:8' ]
 
@@ -72,7 +73,7 @@ easter_eggs:
       zh_cn: "墙上那张地图挂得好好的，为什么会自己掉下来？"
       en: "Why would a firmly hung map suddenly fall off the wall?"
     source:
-      zh_cn: "原版事件 srv_behindmap、成就 ach_exploreshelter"
+      zh_cn: "挪开墙上的地图，看看后面藏着什么。"
       en: "Original event srv_behindmap and achievement ach_exploreshelter"
     rewards: [ 'give:firstaid:1' ]
 
@@ -87,7 +88,7 @@ easter_eggs:
       zh_cn: "地图背面的大红 X 不是涂鸦，顺着它找下去。"
       en: "The red X on the back of the map is not a doodle."
     source:
-      zh_cn: "需求文档 4.8 点名彩蛋（金猫雕像）· 藏宝图事件链"
+      zh_cn: "顺着藏宝图上的红叉，找到那尊金猫雕像。"
       en: "Requirement document easter egg (golden cat statue), found via the treasure map"
     rewards: [ 'sanity:all:4' ]
 
@@ -102,7 +103,7 @@ easter_eggs:
       zh_cn: "把蒂米的泰迪熊和那本烤皱的相册放在一起。"
       en: "Put Timmy's teddy bear next to the heat-warped photo album."
     source:
-      zh_cn: "需求文档 4.5 / 4.8 点名的隐藏物资（泰迪熊、相册）"
+      zh_cn: "把蒂米的泰迪熊和那本相册摆在一起。"
       en: "Requirement document hidden items (teddy bear and photo album)"
     rewards: [ 'sanity:all:8' ]
 
@@ -117,7 +118,7 @@ easter_eggs:
       zh_cn: "当所有还活着的人都理智见底，笑声就是唯一的回答。"
       en: "When every living McDoodle runs out of sanity, laughter is the only answer."
     source:
-      zh_cn: "原版成就 ach_allcrazy（Cuckoo's nest）、需求文档 4.8 家庭成员疯狂"
+      zh_cn: "当全家人都陷入疯狂时，笑声就是唯一的回答。"
       en: "Original achievement ach_allcrazy and requirement document family madness"
     rewards: [ 'give:soup:1' ]
 
@@ -132,6 +133,6 @@ easter_eggs:
       zh_cn: "带着地图与急救包完成军队联络，并让四个人都活着等到救援。"
       en: "Complete the military chain with a map and first aid kit while all four survive."
     source:
-      zh_cn: "原版事件 srv_rescuemission31/32、srv_outro_goal、成就 ach_rescue"
+      zh_cn: "带着地图和急救包完成整条军队联络线，并让四个人一起活着等到救援。"
       en: "Original events srv_rescuemission31/32, srv_outro_goal and achievement ach_rescue"
     rewards: [ 'sanity:all:10' ]

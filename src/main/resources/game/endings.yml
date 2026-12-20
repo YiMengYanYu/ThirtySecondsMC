@@ -1,16 +1,17 @@
 # 结局定义：priority 越大越先判定；condition 为条件表达式。
 # 每天晚间结算、事件结果、远征结果与结局触发时都会按优先级重新判定。
+data_version: 2
 endings:
   army_rescue:
     priority: 100
     rarity: legendary
     icon: NETHER_STAR
-    condition: 'flag("army_ready") and has("radio") and has("map") and any_alive'
+    condition: 'flag("army_arrived") and any_alive'
     title:
       zh_cn: "军队救援"
       en: "Rescue Time!"
     text:
-      zh_cn: "我们做到了！收音机里的坐标、地图上的标记、还有那张沾着番茄汤的扑克牌，终于把穿制服的士兵引到了避难所门口。装甲车碾过瓦砾，士兵们把我们一个个拉上阳光刺眼的地面。再见了，狭窄的地下室；再见了，罐头汤配罐头汤的日子。明天会怎样还不知道，但至少，我们活着等到了军队。"
+      zh_cn: "我们做到了！经过收音机里的广播、公交站的纸牌、手电筒的信号和地图上的标记，那阵敲门声终于不是掠夺者。我们拉开门闩，穿制服的士兵站在刺眼的日光里，身后是装甲车碾过瓦砾的轰鸣。他们把我们一个个拉上地面。再见了，狭窄的地下室；再见了，罐头汤配罐头汤的日子。明天会怎样还不知道，但至少，我们活着等到了军队。"
       en: "We made it! The coordinates on the radio, the markings on our map and a soup-stained playing card finally brought the soldiers to our hatch. We climb out into blinding daylight, leaving the cramped bunker and its endless canned soup behind. Tomorrow is uncertain, but we are alive, and the army came for us."
 
   timmy_mutant:
@@ -53,7 +54,7 @@ endings:
     priority: 70
     rarity: epic
     icon: EMERALD
-    condition: 'day >= 20 and all_alive'
+    condition: 'day >= 20 and all_alive and not flag("army_signal")'
     title:
       zh_cn: "全家幸存"
       en: "Home, Sweet Home"
@@ -77,7 +78,7 @@ endings:
     priority: 55
     rarity: uncommon
     icon: PAPER
-    condition: 'day >= 20 and alive_count > 0'
+    condition: 'day >= 20 and alive_count > 0 and not flag("army_signal")'
     title:
       zh_cn: "劫后余生"
       en: "What's Left of Us"

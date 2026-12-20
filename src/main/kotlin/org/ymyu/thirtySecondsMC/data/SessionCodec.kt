@@ -28,6 +28,7 @@ object SessionCodec {
             val c = s.character(role)
             val cm = linkedMapOf<String, Any?>(
                 "hunger" to c.hunger, "thirst" to c.thirst, "health" to c.health, "sanity" to c.sanity,
+                "days_since_food" to c.daysSinceFood, "days_since_water" to c.daysSinceWater,
                 "statuses" to c.statuses.map { it.name }
             )
             chars[role.id] = cm
@@ -67,10 +68,12 @@ object SessionCodec {
             for (role in Role.values()) {
                 val cm = chars[role.id] as? Map<*, *> ?: continue
                 val c = s.character(role)
-                c.hunger = intValue(cm["hunger"], 85)
-                c.thirst = intValue(cm["thirst"], 85)
+                c.hunger = intValue(cm["hunger"], 100)
+                c.thirst = intValue(cm["thirst"], 100)
                 c.health = intValue(cm["health"], 100)
-                c.sanity = intValue(cm["sanity"], 85)
+                c.sanity = intValue(cm["sanity"], 100)
+                c.daysSinceFood = intValue(cm["days_since_food"], 0)
+                c.daysSinceWater = intValue(cm["days_since_water"], 0)
                 (cm["statuses"] as? List<*>)?.forEach { item ->
                     Status.byId(item.toString())?.takeIf { it != Status.HUNGRY && it != Status.THIRSTY }?.let { c.add(it) }
                 }

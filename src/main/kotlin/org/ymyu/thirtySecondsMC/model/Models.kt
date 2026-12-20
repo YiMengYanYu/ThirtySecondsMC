@@ -31,7 +31,7 @@ enum class Status {
 }
 
 /** 生存属性始终限制在 0..100；饥饿/口渴状态由对应数值推导，不单独存储。 */
-class CharacterState(hunger: Int = 85, thirst: Int = 85, health: Int = 100, sanity: Int = 85) {
+class CharacterState(hunger: Int = 100, thirst: Int = 100, health: Int = 100, sanity: Int = 100) {
     var hunger: Int = clamp(hunger)
         set(value) { field = clamp(value) }
     var thirst: Int = clamp(thirst)
@@ -46,6 +46,11 @@ class CharacterState(hunger: Int = 85, thirst: Int = 85, health: Int = 100, sani
         }
     var sanity: Int = clamp(sanity)
         set(value) { field = clamp(value) }
+    /** 连续没有分配到食物/饮水的天数；吃饭喝水会清零。 */
+    var daysSinceFood: Int = 0
+        set(value) { field = value.coerceAtLeast(0) }
+    var daysSinceWater: Int = 0
+        set(value) { field = value.coerceAtLeast(0) }
     val statuses: EnumSet<Status> = EnumSet.noneOf(Status::class.java)
 
     fun has(status: Status): Boolean = statuses.contains(status)

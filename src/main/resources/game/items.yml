@@ -1,5 +1,6 @@
 # 物资定义。除 17 种原版基础物品（按键来自游戏文本 item_*）外，
 # 其余为需求文档 4.5 / 4.8 点名或彩蛋玩法所需的扩展物资。
+data_version: 2
 items:
   soup:
     name:
@@ -38,7 +39,7 @@ items:
     expedition_bonus: 0.10
     use: "治疗全家人的伤病；远征时携带可显著提高成功率。"
     description:
-      zh_cn: "碘酒、绷带和几片止痛药。原版物资 item_firstaid。"
+      zh_cn: "碘酒、绷带和几片止痛药。伤口发炎、高烧不退时，它能把人从鬼门关拉回来。"
       en: "Iodine, bandages and a few painkillers."
   bandage:
     name:
